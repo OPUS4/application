@@ -773,7 +773,7 @@ class Export_IndexControllerTest extends ControllerTestCase
         $this->assertStringContainsString(' id="opus-header"', $body);
         $this->assertStringNotContainsString(' id="header"', $body);
         $this->assertStringNotContainsString(' id="publist"', $body);
-        $this->assertNotRegExp('/ id="[a-z]+"/', $body);
+        $this->assertDoesNotMatchRegularExpression('/ id="[a-z]+"/', $body);
 
         /* class */
         $this->assertStringContainsString(' class="opus-persons"', $body);
@@ -786,15 +786,15 @@ class Export_IndexControllerTest extends ControllerTestCase
         $this->assertStringNotContainsString(' class="title"', $body);
         $this->assertStringNotContainsString(' class="metadata"', $body);
         $this->assertStringNotContainsString(' class="links"', $body);
-        $this->assertNotRegExp('/ class="[a-z]+"/', $body);
+        $this->assertDoesNotMatchRegularExpression('/ class="[a-z]+"/', $body);
 
         /* anchor */
         $this->assertStringContainsString(' href="#opus-year-2010"', $body);
         $this->assertStringContainsString(' id="opus-year-2010"', $body);
         $this->assertStringNotContainsString(' href="#L2010', $body);
         $this->assertStringNotContainsString(' id="L2010"', $body);
-        $this->assertNotRegExp('/ href="#L[0-9]{4}"/', $body);
-        $this->assertNotRegExp('/ id="L[0-9]{4}"/', $body);
+        $this->assertDoesNotMatchRegularExpression('/ href="#L[0-9]{4}"/', $body);
+        $this->assertDoesNotMatchRegularExpression('/ id="L[0-9]{4}"/', $body);
     }
 
     /**

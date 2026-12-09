@@ -340,7 +340,7 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $responseBody = $this->getResponse()->getBody();
         $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap.pdf"/', $responseBody);
         $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_%27.pdf"/', $responseBody);
-        $this->assertNotRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_\'.pdf"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_\'.pdf"/', $responseBody);
     }
 
     /**
@@ -420,7 +420,7 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
 
         // series 3 is NOT visible
         $this->assertStringNotContainsString('id-3-is-invisible', $responseBody);
-        $this->assertNotRegExp('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/3"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/3"/', $responseBody);
 
         // series 4 is visible
         $this->assertStringContainsString('id-4-is-visible', $responseBody);
@@ -449,8 +449,8 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $responseBody = $this->getResponse()->getBody();
         $this->assertMatchesRegularExpression('/<a href="[^"]+\/author\/J%5C%22ohn\+Doe"/', $responseBody);
         $this->assertMatchesRegularExpression('/<a href="[^"]+\/author\/J%5C%22ane\+D%5C%22oe"/', $responseBody);
-        $this->assertNotRegExp('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ohn Doe\&quot;"/', $responseBody);
-        $this->assertNotRegExp('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ane D\\\&quot;oe\&quot;"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ohn Doe\&quot;"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ane D\\\&quot;oe\&quot;"/', $responseBody);
     }
 
     /**
