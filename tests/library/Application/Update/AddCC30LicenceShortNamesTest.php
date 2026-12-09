@@ -33,7 +33,7 @@ use Opus\Common\Document;
 use Opus\Common\Licence;
 use Opus\Common\Repository;
 
-class Application_Update_AddCC30LicenceShotNamesTest extends ControllerTestCase
+class Application_Update_AddCC30LicenceShortNamesTest extends ControllerTestCase
 {
     /** @var string */
     protected $additionalResources = 'database';
