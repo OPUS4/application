@@ -29,7 +29,7 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
-class Oai_Model_DefaultServerTest extends ControllerTestCase
+class Oai_Model_BaseServerTest extends ControllerTestCase
 {
     public function testGetOaiBaseUrl()
     {
