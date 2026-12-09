@@ -92,8 +92,8 @@ class Application_Update_ImportCustomTranslationsTest extends ControllerTestCase
         $update->run();
 
         // Check file and folder removed
-        $this->assertFileNotExists($filePath);
-        $this->assertFileNotExists($this->testPath);
+        $this->assertFileDoesNotExist($filePath);
+        $this->assertFileDoesNotExist($this->testPath);
 
         // Check translations in database
         $translation = $database->getTranslation('test_admin_title');

@@ -166,8 +166,8 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->deleteTempFiles();
 
-        $this->assertFileNotExists($tempFile);
-        $this->assertFileNotExists($tempFile2);
+        $this->assertFileDoesNotExist($tempFile);
+        $this->assertFileDoesNotExist($tempFile2);
     }
 
     public function testDisableEnableTranslation()
@@ -247,9 +247,9 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->cleanupTestFolders();
 
-        $this->assertFileNotExists($file1);
-        $this->assertFileNotExists($file2);
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($file1);
+        $this->assertFileDoesNotExist($file2);
+        $this->assertFileDoesNotExist($path);
     }
 
     public function testCleanupTestFoldersWithSubfolders()
@@ -265,8 +265,8 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->cleanupTestFolders();
 
-        $this->assertFileNotExists($file1);
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($file1);
+        $this->assertFileDoesNotExist($path);
     }
 
     public function testDeleteFolder()
@@ -284,7 +284,7 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->deleteFolder($folder);
 
-        $this->assertFileNotExists($folder);
+        $this->assertFileDoesNotExist($folder);
     }
 
     public function testDeleteFolderOutsideWorkspace()
@@ -298,7 +298,7 @@ class ControllerTestCaseTest extends ControllerTestCase
         $this->assertFileExists($path); // not deleted because outside workspace
 
         $this->deleteFolder($path, true);
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($path);
     }
 
     public function testDeleteFolderDoNotFollowSymLinks()
@@ -317,11 +317,11 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->deleteFolder($folder);
 
-        $this->assertFileNotExists($folder);
+        $this->assertFileDoesNotExist($folder);
         $this->assertFileExists($file1);
 
         $this->deleteFolder($path, true);
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($path);
     }
 
     public function testCreateTestFile()
@@ -339,7 +339,7 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->deleteTestFiles();
 
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($path);
     }
 
     public function testCreateTestFileWithContent()
@@ -371,7 +371,7 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->assertFileExists($file);
         $this->deleteTestFiles();
-        $this->assertFileNotExists($file);
+        $this->assertFileDoesNotExist($file);
     }
 
     public function testDeleteTestFilesForOpusFile()
@@ -382,7 +382,7 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->assertFileExists($path);
         $this->deleteTestFiles();
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($path);
     }
 
     public function testDeleteTestFilesAlreadyDeleted()
@@ -391,7 +391,7 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->assertFileExists($file);
         unlink($file);
-        $this->assertFileNotExists($file);
+        $this->assertFileDoesNotExist($file);
 
         $this->deleteTestFiles(); // no exceptions
     }
@@ -404,13 +404,13 @@ class ControllerTestCaseTest extends ControllerTestCase
 
         $this->assertFileExists($path);
         $this->deleteTestFiles();
-        $this->assertFileNotExists($path);
+        $this->assertFileDoesNotExist($path);
 
         $dir = dirname($path);
 
         $this->assertFileExists($dir);
         $this->cleanupTestFolders();
-        $this->assertFileNotExists($dir);
+        $this->assertFileDoesNotExist($dir);
     }
 
     public function testCopyFiles()
