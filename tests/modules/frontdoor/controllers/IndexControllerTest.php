@@ -338,8 +338,8 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $this->dispatch('/frontdoor/index/index/docId/1');
 
         $responseBody = $this->getResponse()->getBody();
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap.pdf"/', $responseBody);
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_%27.pdf"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap.pdf"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_%27.pdf"/', $responseBody);
         $this->assertNotRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_\'.pdf"/', $responseBody);
     }
 
@@ -362,8 +362,8 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $this->dispatch('/frontdoor/index/index/docId/147');
 
         $responseBody = $this->getResponse()->getBody();
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/\d+\/special-chars-%25-%22-%23-%26.pdf">/', $responseBody);
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/\d+\/%27many%27\+\+-\+\+spaces\+\+and\+\+quotes.pdf">/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/\d+\/special-chars-%25-%22-%23-%26.pdf">/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/\d+\/%27many%27\+\+-\+\+spaces\+\+and\+\+quotes.pdf">/', $responseBody);
     }
 
     /**
@@ -424,7 +424,7 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
 
         // series 4 is visible
         $this->assertStringContainsString('id-4-is-visible', $responseBody);
-        $this->assertRegExp('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/4"/', $responseBody);
+        $this->assertMatchesRegularExpression('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/4"/', $responseBody);
     }
 
     /**
@@ -447,8 +447,8 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $this->dispatch('/frontdoor/index/index/docId/150');
 
         $responseBody = $this->getResponse()->getBody();
-        $this->assertRegExp('/<a href="[^"]+\/author\/J%5C%22ohn\+Doe"/', $responseBody);
-        $this->assertRegExp('/<a href="[^"]+\/author\/J%5C%22ane\+D%5C%22oe"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a href="[^"]+\/author\/J%5C%22ohn\+Doe"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a href="[^"]+\/author\/J%5C%22ane\+D%5C%22oe"/', $responseBody);
         $this->assertNotRegExp('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ohn Doe\&quot;"/', $responseBody);
         $this->assertNotRegExp('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ane D\\\&quot;oe\&quot;"/', $responseBody);
     }
