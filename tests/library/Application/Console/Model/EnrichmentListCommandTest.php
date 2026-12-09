@@ -50,9 +50,9 @@ class Application_Console_Model_EnrichmentListCommandTest extends ControllerTest
 
         $output = $tester->getDisplay();
 
-        $this->assertRegExp('/^| Enrichment-Key\s+\| Used \|/', $output);
-        $this->assertRegExp('/^| BibtexRecord\s+\|\s+\|/', $output);
-        $this->assertRegExp('/^| ConstributorsName\s+\| used \|/', $output);
-        $this->assertRegExp('/^| validtestkey\s+\| used \|/', $output);
+        $this->assertMatchesRegularExpression('/^| Enrichment-Key\s+\| Used \|/', $output);
+        $this->assertMatchesRegularExpression('/^| BibtexRecord\s+\|\s+\|/', $output);
+        $this->assertMatchesRegularExpression('/^| ConstributorsName\s+\| used \|/', $output);
+        $this->assertMatchesRegularExpression('/^| validtestkey\s+\| used \|/', $output);
     }
 }

@@ -35,6 +35,7 @@ use Opus\Common\EnrichmentKey;
 use Opus\Common\EnrichmentKeyInterface;
 use Opus\Common\Model\FieldTypes;
 use Opus\Common\Model\NotFoundException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Basic unit tests for Admin_EnrichmentkeyController class.
@@ -315,9 +316,9 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
     }
 
     /**
-     * @dataProvider enrichmentKeyNamesProvider
      * @param string $enrichmentKeyName
      */
+    #[dataProvider('enrichmentKeyNamesProvider')]
     public function testEditActionShowFormForUnprotectedEnrichmentKey($enrichmentKeyName)
     {
         $this->dispatch($this->getControllerPath() . '/edit/id/' . $enrichmentKeyName);
