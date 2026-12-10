@@ -664,7 +664,7 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
         $enrichmentKey->setType('TextType');
         $enrichmentKey->store();
 
-        $this->assertContains($enrichmentKeyName, EnrichmentKey::getAll(true));
+        $this->assertContains($enrichmentKeyName, EnrichmentKey::getKeys());
 
         // assign test document to enrichment key
         $doc = $this->createTestDocument();
