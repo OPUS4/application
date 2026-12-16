@@ -43,7 +43,7 @@
     "pear/log": "*"
   },
   "require-dev": {
-    "phpunit/phpunit": "<11",
+    "phpunit/phpunit": "*",
     "phploc/phploc": "*",
     "phpmd/phpmd" : "*",
     "sebastian/phpcpd": "*",

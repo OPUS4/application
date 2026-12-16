@@ -32,6 +32,8 @@
 use Opus\Common\Document;
 use Opus\Common\PublicationState;
 use Opus\Common\Repository;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 
 class Oai_Model_Set_PublicationStateSetsTest extends ControllerTestCase
 {
@@ -104,10 +106,7 @@ class Oai_Model_Set_PublicationStateSetsTest extends ControllerTestCase
         $this->assertCount(0, $sets);
     }
 
-    /**
-     * @return array[]
-     */
-    public function setSpecDataProvider()
+    public static function setSpecDataProvider(): array
     {
         return [
             ['status-type:draft', true],
@@ -120,8 +119,8 @@ class Oai_Model_Set_PublicationStateSetsTest extends ControllerTestCase
     /**
      * @param string $setSpec
      * @param bool   $expected
-     * @dataProvider setSpecDataProvider
      */
+    #[DataProvider('setSpecDataProvider')]
     public function testSupports($setSpec, $expected)
     {
         $model = new Oai_Model_Set_PublicationStateSets();

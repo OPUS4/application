@@ -564,9 +564,9 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
     }
 
     /**
-     * @dataProvider enrichmentKeyNamesProvider
      * @param string $enrichmentKeyName
      */
+    #[DataProvider('enrichmentKeyNamesProvider')]
     public function testDeleteActionShowFormForUnprotectedEnrichmentKey($enrichmentKeyName)
     {
         $this->useEnglish();
@@ -1261,10 +1261,7 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
         $enrichmentKey->delete();
     }
 
-    /**
-     * @return array[]
-     */
-    public function enrichmentKeyNamesProvider()
+    public static function enrichmentKeyNamesProvider(): array
     {
         return [
             ['BibtexRecord'], // unreferenced enrichment key

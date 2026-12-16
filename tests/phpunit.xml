@@ -1,12 +1,12 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 
-<phpunit bootstrap="./Bootstrap.php"
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="./Bootstrap.php"
          colors="false"
-         convertErrorsToExceptions="true"
-         convertNoticesToExceptions="true"
-         convertWarningsToExceptions="true"
          stopOnFailure="false"
-         processIsolation="false">
+         processIsolation="false"
+         displayDetailsOnTestsThatTriggerDeprecations="true">
 
     <testsuites>
         <testsuite name="scripts">
@@ -31,17 +31,12 @@
         </testsuite>
     </testsuites>
 
-    <!-- Define directories/files filter for code coverage. -->
-    <filter>
-        <!-- Define directories to include. -->
-        <whitelist>
+    <!-- Define directories for code coverage. -->
+    <source>
+        <include>
             <directory suffix=".php">../modules</directory>
             <directory suffix=".php">../library/Application</directory>
-            <directory suffix=".php">../library/Controller</directory>
-            <directory suffix=".php">../library/Form</directory>
-            <directory suffix=".php">../library/Util</directory>
-            <directory suffix=".php">../library/View</directory>
-        </whitelist>
-    </filter>
+        </include>
+    </source>
 
 </phpunit>

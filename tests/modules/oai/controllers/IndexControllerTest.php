@@ -42,6 +42,7 @@ use Opus\Common\Person;
 use Opus\Common\Series;
 use Opus\Common\TitleAbstract;
 use Opus\Common\UserRole;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * TODO split specific protocol tests into separate classes
@@ -3518,10 +3519,7 @@ class Oai_IndexControllerTest extends ControllerTestCase
         $doc->addIdentifier($identifier);
     }
 
-    /**
-     * @return array[]
-     */
-    public function metadataPrefixProvider()
+    public static function metadataPrefixProvider(): array
     {
         return [
             ['MARC21'],
@@ -3532,8 +3530,8 @@ class Oai_IndexControllerTest extends ControllerTestCase
 
     /**
      * @param string $metadataPrefix
-     * @dataProvider metadataPrefixProvider
      */
+    #[DataProvider('metadataPrefixProvider')]
     public function testMetadataPrefixCaseInsensitive($metadataPrefix)
     {
         $this->dispatch("/oai?verb=ListRecords&metadataPrefix=$metadataPrefix");
@@ -3558,7 +3556,7 @@ class Oai_IndexControllerTest extends ControllerTestCase
         $this->assertStringNotContainsString(
             '<metadata/>',
             $body,
-            'Response must not contains empty \'<metadata/>\' elements.'
+            'Response must not contain empty \'<metadata/>\' elements.'
         );
     }
 

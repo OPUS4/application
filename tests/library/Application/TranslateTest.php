@@ -30,6 +30,7 @@
  */
 
 use Opus\Translate\Dao;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class Application_TranslateTest extends ControllerTestCase
 {
@@ -221,10 +222,7 @@ class Application_TranslateTest extends ControllerTestCase
         $this->assertEquals(0, count($messages));
     }
 
-    /**
-     * @return string[][]
-     */
-    public function enLanguageDataProvider()
+    public static function enLanguageDataProvider(): array
     {
         return [
             ['deu', 'German'],
@@ -241,7 +239,7 @@ class Application_TranslateTest extends ControllerTestCase
     /**
      * @return string[][]
      */
-    public function deLanguageDataProvider()
+    public static function deLanguageDataProvider(): array
     {
         return [
             ['deu', 'Deutsch'],
@@ -256,10 +254,10 @@ class Application_TranslateTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider enLanguageDataProvider
      * @param string $langId
      * @param string $translation
      */
+    #[DataProvider('enLanguageDataProvider')]
     public function testTranslateLanguageEnglish($langId, $translation)
     {
         $this->translate->setLocale('en');
@@ -267,10 +265,10 @@ class Application_TranslateTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider deLanguageDataProvider
      * @param string $langId
      * @param string $translation
      */
+    #[DataProvider('deLanguageDataProvider')]
     public function testTranslateLanguageGerman($langId, $translation)
     {
         $this->translate->setLocale('de');

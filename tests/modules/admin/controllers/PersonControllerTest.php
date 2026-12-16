@@ -30,6 +30,7 @@
  */
 
 use Opus\Common\Person;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @covers Admin_PersonController
@@ -250,10 +251,8 @@ class Admin_PersonControllerTest extends ControllerTestCase
 
     /**
      * TODO cannot detect present but empty parameters, something like ".../role/" or ".../role//filter/en"
-     *
-     * @return array
      */
-    public function redirectProvider()
+    public static function redirectProvider(): array
     {
         return [
             'limit zero'        => ['limit/0', '/admin/person'],
@@ -271,8 +270,8 @@ class Admin_PersonControllerTest extends ControllerTestCase
     /**
      * @param string $dispatchUrl
      * @param string $redirectUrl
-     * @dataProvider redirectProvider
      */
+    #[DataProvider('redirectProvider')]
     public function testRedirectForBadParameters($dispatchUrl, $redirectUrl)
     {
         $this->dispatch("/admin/person/index/$dispatchUrl");

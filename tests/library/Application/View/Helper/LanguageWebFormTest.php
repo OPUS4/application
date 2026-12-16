@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_View_Helper_LanguageWebFormTest extends ControllerTestCase
 {
     /** @var string */
@@ -45,9 +47,9 @@ class Application_View_Helper_LanguageWebFormTest extends ControllerTestCase
     }
 
     /**
-     * @return array data-provider with long and short language form.
+     * Data-provider with long and short language form.
      */
-    public function langProvider()
+    public static function langProvider(): array
     {
         return [
             ['deu', 'de'],
@@ -63,10 +65,10 @@ class Application_View_Helper_LanguageWebFormTest extends ControllerTestCase
      * Unittest for languageWebForm.
      *
      * @covers Application_View_Helper_LanguageWebForm::languageWebForm
-     * @dataProvider langProvider
      * @param string $long
      * @param string $short
      */
+    #[DataProvider('langProvider')]
     public function testLanguageWebForm($long, $short)
     {
         $this->assertEquals($this->helper->languageWebForm($long), $short);

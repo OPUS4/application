@@ -32,6 +32,7 @@
 use Opus\Common\Document;
 use Opus\Common\Licence;
 use Opus\Common\Repository;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class Application_Update_AddCC30LicenceShortNamesTest extends ControllerTestCase
 {
@@ -54,10 +55,7 @@ class Application_Update_AddCC30LicenceShortNamesTest extends ControllerTestCase
     {
     }
 
-    /**
-     * @return string[][]
-     */
-    public function licenceMatchProvider()
+    public static function licenceMatchProvider(): array
     {
         return [
             ['CC BY 3.0', 'Creative Commons - Namensnennung'],
@@ -76,10 +74,10 @@ class Application_Update_AddCC30LicenceShortNamesTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider licenceMatchProvider
      * @param string $expected
      * @param string $longName
      */
+    #[DataProvider('licenceMatchProvider')]
     public function testGetShortName($expected, $longName)
     {
         $this->assertEquals($expected, $this->update->getShortName($longName), $longName);

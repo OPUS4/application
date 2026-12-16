@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
 {
     /** @var bool */
@@ -43,9 +45,9 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider enabledOptions
      * @param bool|int $optionValue
      */
+    #[DataProvider('enabledOptions')]
     public function testIsAccessRestrictedEnabled($optionValue)
     {
         $this->enableSecurity();
@@ -58,9 +60,9 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider disabledOptions
      * @param bool|int $optionValue
      */
+    #[DataProvider('disabledOptions')]
     public function testIsAccessRestrictedDisabled($optionValue)
     {
         $this->enableSecurity();
@@ -72,10 +74,7 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
         $this->assertFalse($stub->isAccessRestricted());
     }
 
-    /**
-     * @return array
-     */
-    public function enabledOptions()
+    public static function enabledOptions(): array
     {
         return [[true], [1]];
     }
@@ -83,7 +82,7 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     /**
      * @return array
      */
-    public function disabledOptions()
+    public static function disabledOptions(): array
     {
         return [[false], [0]];
     }
