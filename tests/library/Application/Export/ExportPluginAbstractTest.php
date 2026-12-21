@@ -36,7 +36,8 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
 
     public function testIsAccessRestrictedDefaultDisabled()
     {
-        $stub = $this->getMockForAbstractClass('Application_Export_ExportPluginAbstract');
+        $stub = $this->getStub();
+
         $stub->setConfig(new Zend_Config([]));
         $this->assertFalse($stub->isAccessRestricted());
     }
@@ -49,7 +50,7 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     {
         $this->enableSecurity();
 
-        $stub = $this->getMockForAbstractClass('Application_Export_ExportPluginAbstract');
+        $stub = $this->getStub();
 
         $this->setAdminOnly($optionValue);
 
@@ -64,7 +65,7 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     {
         $this->enableSecurity();
 
-        $stub = $this->getMockForAbstractClass('Application_Export_ExportPluginAbstract');
+        $stub = $this->getStub();
 
         $this->setAdminOnly($optionValue);
 
@@ -93,5 +94,14 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     private function setAdminOnly($optionValue)
     {
         $this->adjustConfiguration(['adminOnly' => $optionValue]);
+    }
+
+    private function getStub()
+    {
+        return new class extends Application_Export_ExportPluginAbstract {
+            public function execute() {
+                return 0;
+            }
+        };
     }
 }

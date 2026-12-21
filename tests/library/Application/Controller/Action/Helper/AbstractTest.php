@@ -35,7 +35,7 @@ class Application_Controller_Action_HelperAbstractTest extends TestCase
 {
     public function testSetGetLogger()
     {
-        $helper = $this->getMockForAbstractClass('Application_Controller_Action_Helper_Abstract');
+        $helper = new class extends Application_Controller_Action_Helper_Abstract {};
 
         $logger = new MockLogger();
 
@@ -45,7 +45,7 @@ class Application_Controller_Action_HelperAbstractTest extends TestCase
 
     public function testGetLogger()
     {
-        $helper = $this->getMockForAbstractClass('Application_Controller_Action_Helper_Abstract');
+        $helper = new class extends Application_Controller_Action_Helper_Abstract {};
 
         $logger = $helper->getLogger();
 
