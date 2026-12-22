@@ -56,7 +56,7 @@ class ApiControllerTest extends ControllerTestCase
         );
     }
 
-    protected static function checkDoiProvider(): array
+    public static function checkDoiProvider(): array
     {
         return [
             ['10.1002/anie.202519457'],
