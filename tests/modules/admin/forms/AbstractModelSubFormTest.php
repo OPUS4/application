@@ -34,7 +34,11 @@ class Admin_Form_AbstractModelSubFormTest extends ControllerTestCase
     public function testConstructForm()
     {
         $form = new class extends Admin_Form_AbstractModelSubForm {
-            public function getModel() {
+            /**
+             * @return mixed
+             */
+            public function getModel()
+            {
                 return null;
             }
         };

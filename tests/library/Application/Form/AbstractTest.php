@@ -49,7 +49,8 @@ class Application_Form_AbstractTest extends ControllerTestCase
      */
     private function getForm()
     {
-        return new class extends Application_Form_Abstract {};
+        return new class extends Application_Form_Abstract {
+        };
     }
 
     public function testInit()

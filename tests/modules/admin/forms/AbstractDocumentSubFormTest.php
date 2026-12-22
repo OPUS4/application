@@ -53,7 +53,8 @@ class Admin_Form_AbstractDocumentSubFormTest extends ControllerTestCase
      */
     private function getForm()
     {
-        return new class extends Admin_Form_AbstractDocumentSubForm {};
+        return new class extends Admin_Form_AbstractDocumentSubForm {
+        };
     }
 
     public function testInit()

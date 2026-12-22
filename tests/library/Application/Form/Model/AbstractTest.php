@@ -32,6 +32,7 @@
 use Opus\App\Common\ApplicationException;
 use Opus\Common\Licence;
 use Opus\Common\LicenceInterface;
+use Opus\Common\Model\ModelInterface;
 
 /**
  * Unit Tests fuer abstrakte Basisklasse fuer Model-Formulare.
@@ -56,10 +57,18 @@ class Application_Form_Model_AbstractTest extends ControllerTestCase
     private function getForm()
     {
         return new class extends Application_Form_Model_Abstract {
+            /**
+             * @param ModelInterface $model
+             * @return void
+             */
             public function populateFromModel($model)
             {
             }
 
+            /**
+             * @param ModelInterface $model
+             * @return void
+             */
             public function updateModel($model)
             {
             }

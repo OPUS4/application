@@ -49,7 +49,8 @@ class Application_Form_AbstractViewableTest extends TestCase
      */
     private function getForm()
     {
-        return new class extends Application_Form_AbstractViewable {};
+        return new class extends Application_Form_AbstractViewable {
+        };
     }
 
     public function testPrepareRenderingAsView()

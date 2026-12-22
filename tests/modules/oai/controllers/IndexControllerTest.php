@@ -3487,7 +3487,7 @@ class Oai_IndexControllerTest extends ControllerTestCase
             'masterthesis' => 'masterthesis',
             'diplom'       => 'diplom',
             'magister'     => 'magister',
-            'examen'       => 'examen'
+            'examen'       => 'examen',
         ], $docTypes);
     }
 

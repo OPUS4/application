@@ -79,9 +79,6 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
         return [[true], [1]];
     }
 
-    /**
-     * @return array
-     */
     public static function disabledOptions(): array
     {
         return [[false], [0]];
@@ -95,10 +92,14 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
         $this->adjustConfiguration(['adminOnly' => $optionValue]);
     }
 
-    private function getStub()
+    private function getStub(): Application_Export_ExportPluginAbstract
     {
         return new class extends Application_Export_ExportPluginAbstract {
-            public function execute() {
+            /**
+             * @return int
+             */
+            public function execute()
+            {
                 return 0;
             }
         };

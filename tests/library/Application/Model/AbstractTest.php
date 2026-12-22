@@ -50,7 +50,8 @@ class Application_Model_AbstractTest extends ControllerTestCase
      */
     private function getModel()
     {
-        return new class extends Application_Model_Abstract {};
+        return new class extends Application_Model_Abstract {
+        };
     }
 
     public function testGetLogger()

@@ -34,7 +34,6 @@ use Opus\Common\PublicationState;
 use Opus\Common\Repository;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-
 class Oai_Model_Set_PublicationStateSetsTest extends ControllerTestCase
 {
     /** @var string[] */

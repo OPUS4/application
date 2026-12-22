@@ -60,9 +60,12 @@ class Application_Update_PluginAbstractTest extends ControllerTestCase
         $stub->log('Test message.');
     }
 
-    private function getStub()
+    private function getStub(): Application_Update_PluginAbstract
     {
         return new class extends Application_Update_PluginAbstract {
+            /**
+             * @return void
+             */
             public function run()
             {
             }
