@@ -33,7 +33,7 @@ class Application_Update_PluginAbstractTest extends ControllerTestCase
 {
     public function testLogWithLogger()
     {
-        $stub = $this->getMockForAbstractClass(Application_Update_PluginAbstract::class);
+        $stub = $this->getStub();
 
         $logger = new MockLogger();
 
@@ -53,10 +53,19 @@ class Application_Update_PluginAbstractTest extends ControllerTestCase
      */
     public function testLogWithoutLogger()
     {
-        $stub = $this->getMockForAbstractClass(Application_Update_PluginAbstract::class);
+        $stub = $this->getStub();
 
         $this->expectOutputString('Test message.' . PHP_EOL);
 
         $stub->log('Test message.');
+    }
+
+    private function getStub()
+    {
+        return new class extends Application_Update_PluginAbstract {
+            public function run()
+            {
+            }
+        };
     }
 }

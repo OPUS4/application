@@ -55,7 +55,15 @@ class Application_Form_Model_AbstractTest extends ControllerTestCase
      */
     private function getForm()
     {
-        return $this->getMockForAbstractClass(Application_Form_Model_Abstract::class);
+        return new class extends Application_Form_Model_Abstract {
+            public function populateFromModel($model)
+            {
+            }
+
+            public function updateModel($model)
+            {
+            }
+        };
     }
 
     public function testInit()
