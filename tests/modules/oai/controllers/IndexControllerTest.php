@@ -3483,7 +3483,12 @@ class Oai_IndexControllerTest extends ControllerTestCase
             $docTypes[$doc->getType()]                        = $doc->getType();
         }
 
-        $this->assertEqualsCanonicalizing(['masterthesis', 'diplom', 'magister', 'examen'], $docTypes);
+        $this->assertEqualsCanonicalizing([
+            'masterthesis' => 'masterthesis',
+            'diplom'       => 'diplom',
+            'magister'     => 'magister',
+            'examen'       => 'examen'
+        ], $docTypes);
     }
 
     /**
