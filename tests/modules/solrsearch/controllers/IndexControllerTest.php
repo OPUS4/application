@@ -39,6 +39,7 @@ use Opus\Common\Person;
 use Opus\Common\Security\Realm;
 use Opus\Common\Subject;
 use Opus\Common\Title;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @covers Solrsearch_IndexController
@@ -765,10 +766,7 @@ class Solrsearch_IndexControllerTest extends ControllerTestCase
         }
     }
 
-    /**
-     * @return array[]
-     */
-    public function catchAllSearchConsidersAllPersonsProvider()
+    public static function catchAllSearchConsidersAllPersonsProvider(): array
     {
         return [
             ['personauthor-opusvier-2484', 'author', true],
@@ -783,13 +781,13 @@ class Solrsearch_IndexControllerTest extends ControllerTestCase
     }
 
     /**
-     * test for OPUSVIER-2484 and regression test for OPUSVIER-2539
+     * Test for OPUSVIER-2484 and regression test for OPUSVIER-2539.
      *
-     * @dataProvider catchAllSearchConsidersAllPersonsProvider
      * @param string $lastName
      * @param string $role
      * @param bool   $contains
      */
+    #[DataProvider('catchAllSearchConsidersAllPersonsProvider')]
     public function testCatchAllSearchConsidersAllPersons($lastName, $role, $contains)
     {
         $this->requireSolrConfig();
@@ -1403,10 +1401,7 @@ class Solrsearch_IndexControllerTest extends ControllerTestCase
         );
     }
 
-    /**
-     * @return array
-     */
-    public function robotsTestProvider()
+    public static function robotsTestProvider(): array
     {
         return [
             ['/solrsearch'],
@@ -1421,10 +1416,10 @@ class Solrsearch_IndexControllerTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider robotsTestProvider
      * @param string $uri
      * @param string $result
      */
+    #[DataProvider('robotsTestProvider')]
     public function testIndexRobotsNoindexNofollow($uri, $result = 'noindex, nofollow')
     {
         $this->dispatch($uri);

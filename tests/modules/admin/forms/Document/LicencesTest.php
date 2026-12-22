@@ -101,8 +101,8 @@ class Admin_Form_Document_LicencesTest extends ControllerTestCase
         $licenceIds[] = $licences[0]->getModel()->getId();
         $licenceIds[] = $licences[1]->getModel()->getId();
 
-        $this->assertContains('2', $licenceIds);
-        $this->assertContains('4', $licenceIds);
+        $this->assertContains(2, $licenceIds);
+        $this->assertContains(4, $licenceIds);
     }
 
     public function testIsEmptyFalse()

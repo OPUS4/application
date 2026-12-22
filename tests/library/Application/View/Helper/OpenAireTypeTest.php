@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_View_Helper_OpenAireTypeTest extends ControllerTestCase
 {
     /** @var Application_View_Helper_OpenAireType */
@@ -41,10 +43,7 @@ class Application_View_Helper_OpenAireTypeTest extends ControllerTestCase
         $this->helper = new Application_View_Helper_OpenAireType();
     }
 
-    /**
-     * @return string[][]
-     */
-    public function typeDataProvider()
+    public static function typeDataProvider(): array
     {
         return [
             ['masterthesis', 'masterThesis'],
@@ -69,10 +68,10 @@ class Application_View_Helper_OpenAireTypeTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider typeDataProvider
      * @param string $type
      * @param string $name
      */
+    #[DataProvider('typeDataProvider')]
     public function testOpenAireType($type, $name)
     {
         $this->assertEquals($name, $this->helper->openAireType($type));

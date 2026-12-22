@@ -30,6 +30,7 @@
  */
 
 use Opus\Common\UserRole;
+use Opus\Model\Dependent\Link\IprangeRole;
 
 /**
  * Formularelement für Auswahl von Rollen über Checkboxen.
@@ -94,10 +95,12 @@ class Application_Form_Element_Roles extends Application_Form_Element_MultiCheck
      */
     public function setValue($value)
     {
-        if (is_array($value)) {
-            if (count($value) > 0 && $value[0] instanceof UserRole) {
+        if (is_array($value) && count($value) > 0) {
+            if ($value[0] instanceof UserRole || $value[0] instanceof IprangeRole) {
                 $value = $this->getRoleNames($value);
             }
+        } elseif ($value instanceof UserRole) {
+            $value = $value->getName();
         }
 
         parent::setValue($value);
@@ -118,6 +121,8 @@ class Application_Form_Element_Roles extends Application_Form_Element_MultiCheck
             foreach ($names as $name) {
                 array_push($roles, UserRole::fetchByName($name));
             }
+        } elseif (is_string($names)) {
+            array_push($roles, UserRole::fetchByName($names));
         }
 
         return $roles;

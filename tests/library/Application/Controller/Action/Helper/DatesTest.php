@@ -30,6 +30,7 @@
  */
 
 use Opus\Common\Date;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Unit Test for class Admin_Model_Workflow.
@@ -135,10 +136,7 @@ class Application_Controller_Action_Helper_DatesTest extends ControllerTestCase
         $this->assertEquals(null, $this->datesHelper->getDateString($date));
     }
 
-    /**
-     * @return string[][]
-     */
-    public function dateValuesProvider()
+    public static function dateValuesProvider(): array
     {
         return [
             ['1998-07-22'],
@@ -155,9 +153,9 @@ class Application_Controller_Action_Helper_DatesTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider dateValuesProvider
      * @param string $datestr
      */
+    #[DataProvider('dateValuesProvider')]
     public function testDatesAreNotChangedByTimestampFormat($datestr)
     {
         $this->useEnglish();

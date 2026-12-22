@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * Test cases to load all class files.
  *
@@ -42,10 +44,8 @@ class RequireTest extends ControllerTestCase
 {
     /**
      * Data provider for all classes which should be loadable.
-     *
-     * @return array
      */
-    public static function serverClassesDataProvider()
+    public static function serverClassesDataProvider(): array
     {
         $modulesPath = APPLICATION_PATH . DIRECTORY_SEPARATOR . 'modules';
 
@@ -79,9 +79,9 @@ class RequireTest extends ControllerTestCase
      * been introduced.  As a side effect, all classes will be visible to
      * code coverage report.
      *
-     * @dataProvider serverClassesDataProvider
      * @param string $file
      */
+    #[DataProvider('serverClassesDataProvider')]
     public function testRequire($file)
     {
         require_once $file;

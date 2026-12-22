@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
 {
     /** @var bool */
@@ -36,20 +38,21 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
 
     public function testIsAccessRestrictedDefaultDisabled()
     {
-        $stub = $this->getMockForAbstractClass('Application_Export_ExportPluginAbstract');
+        $stub = $this->getStub();
+
         $stub->setConfig(new Zend_Config([]));
         $this->assertFalse($stub->isAccessRestricted());
     }
 
     /**
-     * @dataProvider enabledOptions
      * @param bool|int $optionValue
      */
+    #[DataProvider('enabledOptions')]
     public function testIsAccessRestrictedEnabled($optionValue)
     {
         $this->enableSecurity();
 
-        $stub = $this->getMockForAbstractClass('Application_Export_ExportPluginAbstract');
+        $stub = $this->getStub();
 
         $this->setAdminOnly($optionValue);
 
@@ -57,32 +60,26 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider disabledOptions
      * @param bool|int $optionValue
      */
+    #[DataProvider('disabledOptions')]
     public function testIsAccessRestrictedDisabled($optionValue)
     {
         $this->enableSecurity();
 
-        $stub = $this->getMockForAbstractClass('Application_Export_ExportPluginAbstract');
+        $stub = $this->getStub();
 
         $this->setAdminOnly($optionValue);
 
         $this->assertFalse($stub->isAccessRestricted());
     }
 
-    /**
-     * @return array
-     */
-    public function enabledOptions()
+    public static function enabledOptions(): array
     {
         return [[true], [1]];
     }
 
-    /**
-     * @return array
-     */
-    public function disabledOptions()
+    public static function disabledOptions(): array
     {
         return [[false], [0]];
     }
@@ -93,5 +90,18 @@ class Application_Export_ExportPluginAbstractTest extends ControllerTestCase
     private function setAdminOnly($optionValue)
     {
         $this->adjustConfiguration(['adminOnly' => $optionValue]);
+    }
+
+    private function getStub(): Application_Export_ExportPluginAbstract
+    {
+        return new class extends Application_Export_ExportPluginAbstract {
+            /**
+             * @return int
+             */
+            public function execute()
+            {
+                return 0;
+            }
+        };
     }
 }

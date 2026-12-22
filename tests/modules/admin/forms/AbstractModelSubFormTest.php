@@ -33,7 +33,15 @@ class Admin_Form_AbstractModelSubFormTest extends ControllerTestCase
 {
     public function testConstructForm()
     {
-        $form = $this->getMockForAbstractClass(Admin_Form_AbstractModelSubForm::class);
+        $form = new class extends Admin_Form_AbstractModelSubForm {
+            /**
+             * @return mixed
+             */
+            public function getModel()
+            {
+                return null;
+            }
+        };
 
         $this->assertInstanceOf(Zend_Form::class, $form);
 

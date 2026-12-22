@@ -29,15 +29,14 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Setup_Form_Validate_TranslationKeyFormatTest extends ControllerTestCase
 {
     /** @var string */
     protected $additionalResources = 'translation';
 
-    /**
-     * @return array[]
-     */
-    public function validationTestCases()
+    public static function validationTestCases(): array
     {
         return [
             ['default_key', true],
@@ -51,10 +50,10 @@ class Setup_Form_Validate_TranslationKeyFormatTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider validationTestCases
      * @param string $value
      * @param bool   $result
      */
+    #[DataProvider('validationTestCases')]
     public function testIsValid($value, $result)
     {
         $validator = new Setup_Form_Validate_TranslationKeyFormat();

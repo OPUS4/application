@@ -29,12 +29,11 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class ZendBasicsTest extends ControllerTestCase
 {
-    /**
-     * @return array[]
-     */
-    public function optionProvider()
+    public static function optionProvider(): array
     {
         return [
             ['option1', 'true', true],
@@ -53,22 +52,22 @@ class ZendBasicsTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider optionProvider
      * @param string $name
      * @param mixed  $value
      * @param bool   $result
      */
+    #[DataProvider('optionProvider')]
     public function testZendConfigBooleanOption($name, $value, $result)
     {
         $this->assertTrue(filter_var($value, FILTER_VALIDATE_BOOLEAN) === $result);
     }
 
     /**
-     * @dataProvider optionProvider
      * @param string $name
      * @param mixed  $value
      * @param bool   $result
      */
+    #[DataProvider('optionProvider')]
     public function testZendConfigBooleanOptionLoadedFromIni($name, $value, $result)
     {
         $config  = $this->getConfig();

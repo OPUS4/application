@@ -41,6 +41,7 @@ use Opus\Reference;
 use Opus\Subject;
 use Opus\Title;
 use Opus\TitleAbstract;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Test for class Application_Controller_Action_Helper_Translation and translations in general.
@@ -145,10 +146,7 @@ class Application_Controller_Action_Helper_TranslationTest extends ControllerTes
         }
     }
 
-    /**
-     * @return array
-     */
-    public function translationOfTypeValuesDataProvider()
+    public static function translationOfTypeValuesDataProvider(): array
     {
         return [
             [Title::class],
@@ -160,10 +158,10 @@ class Application_Controller_Action_Helper_TranslationTest extends ControllerTes
     }
 
     /**
-     * @throws ModelException
-     * @dataProvider translationOfTypeValuesDataProvider
      * @param string $className
+     * @throws ModelException
      */
+    #[DataProvider('translationOfTypeValuesDataProvider')]
     public function testTranslationOfTypeValues($className)
     {
         $model  = new $className();
@@ -245,10 +243,7 @@ class Application_Controller_Action_Helper_TranslationTest extends ControllerTes
         }
     }
 
-    /**
-     * @return array
-     */
-    public function translationOfFieldsDataProvider()
+    public static function translationOfFieldsDataProvider(): array
     {
         return [
             [Reference::class],
@@ -262,10 +257,10 @@ class Application_Controller_Action_Helper_TranslationTest extends ControllerTes
     }
 
     /**
-     * @throws ModelException
-     * @dataProvider translationOfFieldsDataProvider
      * @param string $className
+     * @throws ModelException
      */
+    #[DataProvider('translationOfFieldsDataProvider')]
     public function testTranslationOfOpusEnrichmentFields($className)
     {
         $model = new $className();
