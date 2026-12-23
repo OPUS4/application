@@ -30,6 +30,7 @@
  */
 
 use Opus\Common\UserRole;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class Admin_Form_RoleTest extends ControllerTestCase
 {
@@ -58,10 +59,7 @@ class Admin_Form_RoleTest extends ControllerTestCase
         $this->assertEquals('administrator', $form->getElementValue(Admin_Form_Role::ELEMENT_NAME));
     }
 
-    /**
-     * @return array[]
-     */
-    public function validRoleNameDataProvider()
+    public static function validRoleNameDataProvider(): array
     {
         return [
             ['abc'],
@@ -73,18 +71,15 @@ class Admin_Form_RoleTest extends ControllerTestCase
 
     /**
      * @param string $validName Role name
-     * @dataProvider validRoleNameDataProvider
      */
+    #[DataProvider('validRoleNameDataProvider')]
     public function testValidRoleName($validName)
     {
         $form = new Admin_Form_Role();
         $this->assertTrue($form->isValid([Admin_Form_Role::ELEMENT_NAME => $validName]), $validName);
     }
 
-    /**
-     * @return array[]
-     */
-    public function invalidRoleNameDataProvider()
+    public static function invalidRoleNameDataProvider(): array
     {
         return [
             [''],
@@ -100,8 +95,8 @@ class Admin_Form_RoleTest extends ControllerTestCase
 
     /**
      * @param string $invalidName Role name
-     * @dataProvider invalidRoleNameDataProvider
      */
+    #[DataProvider('invalidRoleNameDataProvider')]
     public function testInvalidRoleName($invalidName)
     {
         $form = new Admin_Form_Role();

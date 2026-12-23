@@ -50,7 +50,7 @@ class Application_View_Helper_ResultsPerPageOptionsTest extends ControllerTestCa
         $options = $this->helper->getOptions();
 
         $this->assertEqualsCanonicalizing(
-            ['10', '20', '50', '100'],
+            ['10' => '10', '20' => '20', '50' => '50', '100' => '100'],
             $options
         );
 
@@ -65,7 +65,7 @@ class Application_View_Helper_ResultsPerPageOptionsTest extends ControllerTestCa
             'search' => ['resultsPerPageOptions' => '10, , 20, 50,100, 200, , '],
         ]);
         $this->assertEqualsCanonicalizing(
-            ['10', '20', '50', '100', '200'],
+            ['10' => '10', '20' => '20', '50' => '50', '100' => '100', '200' => '200'],
             $this->helper->getOptions()
         );
     }
@@ -76,7 +76,7 @@ class Application_View_Helper_ResultsPerPageOptionsTest extends ControllerTestCa
             'search' => ['resultsPerPageOptions' => ''],
         ]);
         $this->assertEqualsCanonicalizing(
-            ['10', '20', '50', '100'],
+            ['10' => '10', '20' => '20', '50' => '50', '100' => '100'],
             $this->helper->getOptions()
         );
     }
@@ -92,7 +92,7 @@ class Application_View_Helper_ResultsPerPageOptionsTest extends ControllerTestCa
         $options = $this->helper->getOptions();
 
         $this->assertEqualsCanonicalizing(
-            ['10', '20', '50', '100', 'Alle'],
+            ['10' => '10', '20' => '20', '50' => '50', '100' => '100', 'all' => 'Alle'],
             $options
         );
 

@@ -45,6 +45,6 @@ class Application_Util_WorkspaceCacheTest extends ControllerTestCase
 
         $cache->clearTranslations();
 
-        $this->assertFileNotExists($file);
+        $this->assertFileDoesNotExist($file);
     }
 }

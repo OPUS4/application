@@ -31,6 +31,7 @@
 
 use Opus\Common\Model\ModelException;
 use Opus\Person;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @covers Oai_IndexController
@@ -80,10 +81,7 @@ class Oai_Format_XMetaDissPlusTest extends ControllerTestCase
         }
     }
 
-    /**
-     * @return array[]
-     */
-    public function personDataProvider()
+    public static function personDataProvider(): array
     {
         return [
             ['author', 'dc:creator'],
@@ -97,8 +95,8 @@ class Oai_Format_XMetaDissPlusTest extends ControllerTestCase
      * @param string $role
      * @param string $elementName
      * @throws ModelException
-     * @dataProvider personDataProvider
      */
+    #[DataProvider('personDataProvider')]
     public function testPersonOrcidPresentInXmetaDissPlus($role, $elementName)
     {
         $doc = $this->createTestDocument();
@@ -129,8 +127,8 @@ class Oai_Format_XMetaDissPlusTest extends ControllerTestCase
      * @param string $role
      * @param string $elementName
      * @throws ModelException
-     * @dataProvider personDataProvider
      */
+    #[DataProvider('personDataProvider')]
     public function testAuthorGndPresentInXmetaDissPlus($role, $elementName)
     {
         $doc = $this->createTestDocument();

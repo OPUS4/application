@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_Form_Validate_EmailAddressTest extends TestCase
 {
     /** @var Application_Form_Validate_EmailAddress */
@@ -41,20 +43,14 @@ class Application_Form_Validate_EmailAddressTest extends TestCase
         $this->validator = new Application_Form_Validate_EmailAddress();
     }
 
-    /**
-     * @return array
-     */
-    public function validEmails()
+    public static function validEmails(): array
     {
         return [
             ['test@example.org'],
         ];
     }
 
-    /**
-     * @return array
-     */
-    public function badEmails()
+    public static function badEmails(): array
     {
         return [
             ['testexample.org'],
@@ -66,18 +62,18 @@ class Application_Form_Validate_EmailAddressTest extends TestCase
     }
 
     /**
-     * @dataProvider validEmails
      * @param string $address
      */
+    #[DataProvider('validEmails')]
     public function testValidTrue($address)
     {
         $this->assertTrue($this->validator->isValid($address));
     }
 
     /**
-     * @dataProvider badEmails
      * @param string $address
      */
+    #[DataProvider('badEmails')]
     public function testValidFalse($address)
     {
         $this->assertFalse($this->validator->isValid($address));

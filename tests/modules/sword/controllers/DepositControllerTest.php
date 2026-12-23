@@ -194,7 +194,7 @@ class Sword_DepositControllerTest extends ControllerTestCase
 
         $this->addFileToCleanup($filePath);
 
-        $this->assertFileNotExists($filePath);
+        $this->assertFileDoesNotExist($filePath);
     }
 
     public function testFileIsKeptInImportFolderAfterError()

@@ -33,6 +33,7 @@ use Opus\Common\Document;
 use Opus\Common\Identifier;
 use Opus\Common\Model\NotFoundException;
 use Opus\Common\Series;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @covers CitationExport_IndexController
@@ -548,10 +549,7 @@ class CitationExport_IndexControllerTest extends ControllerTestCase
         $this->assertStringContainsString('U1  - Sonstiges', $body);
     }
 
-    /**
-     * @return array[]
-     */
-    public function bibtexDoctypeDataProvider()
+    public static function bibtexDoctypeDataProvider(): array
     {
         return [
             ['article', '@article'],
@@ -570,8 +568,8 @@ class CitationExport_IndexControllerTest extends ControllerTestCase
      * @param string $docType
      * @param string $bibtexType
      * @throws NotFoundException
-     * @dataProvider bibtexDoctypeDataProvider
      */
+    #[DataProvider('bibtexDoctypeDataProvider')]
     public function testDownloadActionBibtexDoctype($docType, $bibtexType)
     {
         $this->setDocumentType($docType);

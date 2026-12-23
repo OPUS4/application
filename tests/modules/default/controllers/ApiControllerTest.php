@@ -31,6 +31,7 @@
 
 use Opus\Common\Document;
 use Opus\Common\Identifier;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Unit tests for authentication controller.
@@ -55,7 +56,7 @@ class ApiControllerTest extends ControllerTestCase
         );
     }
 
-    protected function checkDoiProvider(): array
+    public static function checkDoiProvider(): array
     {
         return [
             ['10.1002/anie.202519457'],
@@ -64,9 +65,7 @@ class ApiControllerTest extends ControllerTestCase
         ];
     }
 
-    /**
-     * @dataProvider checkDoiProvider
-     */
+    #[DataProvider('checkDoiProvider')]
     public function testDoicheckActionExists(string $checkDoi): void
     {
         $doi = '10.1002/anie.202519457';

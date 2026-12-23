@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_UpdateTest extends ControllerTestCase
 {
     public function testGetUpdateScripts()
@@ -125,10 +127,7 @@ class Application_UpdateTest extends ControllerTestCase
         $this->assertEquals(999, $newVersion);
     }
 
-    /**
-     * @return array
-     */
-    public function updateScriptProvider()
+    public static function updateScriptProvider(): array
     {
         $update  = new Application_Update();
         $scripts = $update->getUpdateScripts();
@@ -139,9 +138,9 @@ class Application_UpdateTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider updateScriptProvider
      * @param string $script
      */
+    #[DataProvider('updateScriptProvider')]
     public function testUpdateScriptsExecutable($script)
     {
         $filename = basename($script);

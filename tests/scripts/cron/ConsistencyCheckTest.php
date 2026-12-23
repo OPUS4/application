@@ -85,7 +85,7 @@ class ConsistencyCheckTest extends CronTestCase
 
         $logPath = parent::$scriptPath . '/../../workspace/log/';
         $this->assertFileExists($logPath . 'opus_consistency-check.log', 'Logfile opus_consistency-check.log does not exist');
-        $this->assertFileNotExists($logPath . 'opus_consistency-check.log.lock', 'Lockfile opus_consistency-check.log.lock was not removed');
+        $this->assertFileDoesNotExist($logPath . 'opus_consistency-check.log.lock', 'Lockfile opus_consistency-check.log.lock was not removed');
 
         $publishedDocsCount = $this->getPublishedDocumentCount();
 
@@ -129,7 +129,7 @@ class ConsistencyCheckTest extends CronTestCase
 
         $logPath = parent::$scriptPath . '/../../workspace/log/';
         $this->assertFileExists($logPath . 'opus_consistency-check.log', 'Logfile opus_consistency-check.log does not exist');
-        $this->assertFileNotExists($logPath . 'opus_consistency-check.log.lock', 'Lockfile opus_consistency-check.log.lock was not removed');
+        $this->assertFileDoesNotExist($logPath . 'opus_consistency-check.log.lock', 'Lockfile opus_consistency-check.log.lock was not removed');
 
         $publishedDocsCount = $this->getPublishedDocumentCount();
 

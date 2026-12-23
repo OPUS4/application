@@ -1,5 +1,29 @@
 # OPUS 4 Release Notes
 
+## Release 4.11 - 2026-12-23
+
+OPUS 4.11 stellt vor allem die Kompatibilität mit PHP 8.1 bis 8.5 her. Trotz 
+umfangreicher Tests kann es weitere Probleme geben, die erst mit den Daten in 
+produktiven Instanzen auftauchen. Bitte Probleme über GitHub oder die Mailing-
+Liste an die OPUS 4 Entwicklung melden.
+
+Es wurden eine Reihe von Fehlern behoben und kleinere Ergänzungen vorgenommen. 
+
+### Skripte
+
+Das Skript `opus-console.php` wurde entfernt. Stattdessen wurden 
+Console-Kommandos in das `bin/opus4`-Tool integriert.
+
+Das `CSVImporter.php` Skript wurde ebenfalls entfernt und durch das `import:csv` 
+Kommando zu ersetzt.
+
+### Deckblattgenerierung
+
+Der Support von **libmergepdf** für das Zusammenfügen von PDFs wurde entfernt.
+In der Defaultkonfiguration wird **PDFUnite** verwendet.
+
+--
+
 ## Release 4.10.2 - 2026-07-28
 
 OPUS 4.10.2 behebt einen Fehler beim Export von Sammlungen im Browsing. Durch
@@ -7,6 +31,8 @@ eine fehlerhafte Sortierung beim Export werden unter Umständen andere Dokumente
 exportiert als vorher im Browsing angezeigt wurden.
 
 https://github.com/OPUS4/application/issues/1505
+
+--
 
 ## Release 4.10.1 - 2026-05-19
 

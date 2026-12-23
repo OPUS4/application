@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * Tests language resources across modules.
  */
@@ -40,10 +42,7 @@ class LanguageTest extends ControllerTestCase
         $this->verifyCommandAvailable('xmllint');
     }
 
-    /**
-     * @return array
-     */
-    public function getTmxFiles()
+    public static function getTmxFiles(): array
     {
         $dir      = APPLICATION_PATH . '/modules';
         $dirIter  = new RecursiveDirectoryIterator($dir);
@@ -59,9 +58,9 @@ class LanguageTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider getTmxFiles
      * @param string $filePath
      */
+    #[DataProvider('getTmxFiles')]
     public function testTmxFileValid($filePath)
     {
         $xmllintCall = "xmllint --valid --noout {$filePath}";
