@@ -31,6 +31,7 @@
 
 use Opus\Common\Document;
 use Opus\Common\DocumentInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class Application_Controller_Action_Helper_DocumentsTest extends ControllerTestCase
 {
@@ -117,10 +118,7 @@ class Application_Controller_Action_Helper_DocumentsTest extends ControllerTestC
         }
     }
 
-    /**
-     * @return array
-     */
-    public function stateProvider()
+    public static function stateProvider(): array
     {
         return [
             'published'   => ['published'],
@@ -133,9 +131,9 @@ class Application_Controller_Action_Helper_DocumentsTest extends ControllerTestC
     }
 
     /**
-     * @dataProvider stateProvider
      * @param string $state
      */
+    #[DataProvider('stateProvider')]
     public function testGetSortedDocumentIdsForState($state)
     {
         $documents = $this->documents->getSortedDocumentIds(null, null, $state);

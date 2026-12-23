@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_Form_Validate_GndTest extends TestCase
 {
     /** @var Application_Form_Validate_Gnd */
@@ -41,10 +43,7 @@ class Application_Form_Validate_GndTest extends TestCase
         $this->validator = new Application_Form_Validate_Gnd();
     }
 
-    /**
-     * @return array[]
-     */
-    public static function invalidFormatGndProvider()
+    public static function invalidFormatGndProvider(): array
     {
         return [
             [''],
@@ -59,8 +58,8 @@ class Application_Form_Validate_GndTest extends TestCase
 
     /**
      * @param string $value
-     * @dataProvider invalidFormatGndProvider
      */
+    #[DataProvider('invalidFormatGndProvider')]
     public function testIsValidFalseFormat($value)
     {
         $this->assertFalse($this->validator->isValid($value));
@@ -81,8 +80,8 @@ class Application_Form_Validate_GndTest extends TestCase
 
     /**
      * @param string $value
-     * @dataProvider invalidGndProvider
      */
+    #[DataProvider('invalidGndProvider')]
     public function testIsValidFalseChecksum($value)
     {
         $this->assertFalse($this->validator->isValid($value));
@@ -90,10 +89,7 @@ class Application_Form_Validate_GndTest extends TestCase
         $this->assertCount(1, $this->validator->getMessages());
     }
 
-    /**
-     * @return array[]
-     */
-    public static function validGndProvider()
+    public static function validGndProvider(): array
     {
         return [
             ['118768581'],
@@ -109,8 +105,8 @@ class Application_Form_Validate_GndTest extends TestCase
 
     /**
      * @param string $gndValue
-     * @dataProvider validGndProvider
      */
+    #[DataProvider('validGndProvider')]
     public function testIsValidTrue($gndValue)
     {
         $this->assertTrue($this->validator->isValid($gndValue));

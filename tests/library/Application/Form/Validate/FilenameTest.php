@@ -30,6 +30,7 @@
  */
 
 use Opus\App\Common\Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class Application_Form_Validate_FilenameTest is testing the filename-validator
@@ -51,10 +52,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
 
     /**
      * Data provider for valid arguments.
-     *
-     * @return array Array of invalid arguments.
      */
-    public function validDataProvider()
+    public static function validDataProvider(): array
     {
         return [
             ['Test.txt'],
@@ -67,10 +66,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
 
     /**
      * Data provider for invalid arguments.
-     *
-     * @return array Array of invalid arguments and a message.
      */
-    public function invalidDataProvider()
+    public static function invalidDataProvider(): array
     {
         return [
             [null, 'Null value not rejected'],
@@ -87,10 +84,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
 
     /**
      * Data provider for valid filename-formats.
-     *
-     * @return array Array of invalid arguments and a message.
      */
-    public function validFilenameFormatProvider()
+    public static function validFilenameFormatProvider(): array
     {
         return [
             ['/^[a-zA-Z0-9][a-zA-Z0-9_.-]+$/'],
@@ -100,12 +95,9 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
         ];
     }
 
-    /**
-     * @return array Array of valid arguments and a messages for an deactivated validation.
-     */
-    public function allDataProvider()
+    public static function allDataProvider(): array
     {
-        return array_merge($this->validDataProvider(), $this->invalidDataProvider());
+        return array_merge(self::validDataProvider(), self::invalidDataProvider());
     }
 
     /**
@@ -113,8 +105,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
      *
      * @param mixed  $arg Invalid value to check given by the data provider.
      * @param string $msg Error message.
-     * @dataProvider invalidDataProvider
      */
+    #[DataProvider('invalidDataProvider')]
     public function testInvalidArguments($arg, $msg)
     {
         $filenameMaxLength = 50;
@@ -131,8 +123,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
      * Test validation of correct arguments with typical parameters.
      *
      * @param mixed $arg Value to check given by the data provider.
-     * @dataProvider validDataProvider
      */
+    #[DataProvider('validDataProvider')]
     public function testValidArguments($arg)
     {
         $filenameMaxLength = 50;
@@ -162,9 +154,9 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
      * See testDefaultConfigValid and testDefaultConfigInvalid
      *
      * @param mixed $arg value to check given by the data provider.
-     * @dataProvider allDataProvider
      */
-    public function testDeactivatedValidation($arg)
+    #[DataProvider('allDataProvider')]
+    public function testDeactivatedValidation($arg, ?string $msg = null)
     {
         $validator = new Application_Form_Validate_Filename();
 
@@ -202,8 +194,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
      * Test the validation of an correct regular expression for a filename-format.
      *
      * @param mixed $arg value to test different filename-formats by a given DataProvider.
-     * @dataProvider validFilenameFormatProvider
      */
+    #[DataProvider('validFilenameFormatProvider')]
     public function testValidateFilenameFormatTrue($arg)
     {
         $logger = new MockLogger();
@@ -221,8 +213,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
      * Test validation of correct arguments in combination with default-configuration.
      *
      * @param mixed $arg value to check given by the data provider.
-     * @dataProvider validDataProvider
      */
+    #[DataProvider('validDataProvider')]
     public function testDefaultConfigValid($arg)
     {
         $filenameMaxLength = $this->config->publish->filenameMaxLength;
@@ -250,8 +242,8 @@ class Application_Form_Validate_FilenameTest extends ControllerTestCase
      *
      * @param mixed $arg value to check given by the data provider.
      * @param mixed $msg are the error-messages
-     * @dataProvider invalidDataProvider
      */
+    #[DataProvider('invalidDataProvider')]
     public function testDefaultConfigInvalid($arg, $msg)
     {
         $filenameMaxLength = $this->config->publish->filenameMaxLength;

@@ -127,13 +127,13 @@ class Application_Update_ImportHelpFilesTest extends ControllerTestCase
         $update->setQuietMode(true);
         $update->run();
 
-        $this->assertFileNotExists($generalDe);
+        $this->assertFileDoesNotExist($generalDe);
         $this->assertFileExists($generalDe . '.imported');
-        $this->assertFileNotExists($generalEn);
+        $this->assertFileDoesNotExist($generalEn);
         $this->assertFileExists($generalEn . '.imported');
-        $this->assertFileNotExists($miscDe);
+        $this->assertFileDoesNotExist($miscDe);
         $this->assertFileExists($miscDe . '.imported');
-        $this->assertFileNotExists($miscEn);
+        $this->assertFileDoesNotExist($miscEn);
         $this->assertFileExists($miscEn . '.imported');
 
         $translations = $database->getTranslations();
@@ -309,7 +309,7 @@ class Application_Update_ImportHelpFilesTest extends ControllerTestCase
 
         foreach ($files as $key => $lang) {
             foreach ($lang as $file) {
-                $this->assertFileNotExists($helpPath . $file);
+                $this->assertFileDoesNotExist($helpPath . $file);
             }
         }
     }
@@ -348,13 +348,13 @@ class Application_Update_ImportHelpFilesTest extends ControllerTestCase
         $update->setQuietMode(true);
         $update->run();
 
-        $this->assertFileNotExists($generalDe);
+        $this->assertFileDoesNotExist($generalDe);
         $this->assertFileExists($generalDe . '.imported');
-        $this->assertFileNotExists($generalEn);
+        $this->assertFileDoesNotExist($generalEn);
         $this->assertFileExists($generalEn . '.imported');
-        $this->assertFileNotExists($policiesDe);
+        $this->assertFileDoesNotExist($policiesDe);
         $this->assertFileExists($policiesDe . '.imported');
-        $this->assertFileNotExists($policiesEn);
+        $this->assertFileDoesNotExist($policiesEn);
         $this->assertFileExists($policiesEn . '.imported');
 
         $translations = $database->getTranslations();

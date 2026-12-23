@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Application_View_Helper_DcTypeTest extends ControllerTestCase
 {
     /** @var Application_View_Helper_DcType */
@@ -73,10 +75,10 @@ class Application_View_Helper_DcTypeTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider opusTypeToDcTypeDataProvider
      * @param string $opusType
      * @param string $dcType
      */
+    #[DataProvider('opusTypeToDcTypeDataProvider')]
     public function testOpusTypeToDcTypeMapping($opusType, $dcType)
     {
         $this->assertEquals($dcType, $this->helper->dcType($opusType));
@@ -100,10 +102,7 @@ class Application_View_Helper_DcTypeTest extends ControllerTestCase
         $this->assertEquals([], $this->helper->documentTypes('UnknownDcType'));
     }
 
-    /**
-     * @return array
-     */
-    public function opusTypeToDcTypeDataProvider()
+    public static function opusTypeToDcTypeDataProvider(): array
     {
         return [
             ['diplom', 'MasterThesis'],

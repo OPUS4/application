@@ -82,7 +82,7 @@ chown -R "$OWNER" "$BASEDIR"
 # TODO not sure if readlink is necessary
 echo "Setting workspace permissions ..."
 
-cd "$(readlink "$BASEDIR/workspace")"
+cd "$(realpath "$BASEDIR")"
 
 # Setting full access for owner and group but not others
 find workspace -type d -print0 | xargs -0 -- chmod 770

@@ -32,6 +32,7 @@
 use Opus\App\Common\ApplicationException;
 use Opus\Common\Licence;
 use Opus\Common\LicenceInterface;
+use Opus\Common\Model\ModelInterface;
 
 /**
  * Unit Tests fuer abstrakte Basisklasse fuer Model-Formulare.
@@ -55,7 +56,23 @@ class Application_Form_Model_AbstractTest extends ControllerTestCase
      */
     private function getForm()
     {
-        return $this->getMockForAbstractClass(Application_Form_Model_Abstract::class);
+        return new class extends Application_Form_Model_Abstract {
+            /**
+             * @param ModelInterface $model
+             * @return void
+             */
+            public function populateFromModel($model)
+            {
+            }
+
+            /**
+             * @param ModelInterface $model
+             * @return void
+             */
+            public function updateModel($model)
+            {
+            }
+        };
     }
 
     public function testInit()
@@ -183,16 +200,12 @@ class Application_Form_Model_AbstractTest extends ControllerTestCase
     public function testValidateModelIdValidMustBeNumeric()
     {
         $method = new ReflectionMethod('Application_Form_Model_Abstract', 'validateModelId');
-        $method->setAccessible(true);
-
         $this->assertNull($method->invoke($this->form, '123'));
     }
 
     public function testValidateModelIdValidNonNumeric()
     {
         $method = new ReflectionMethod('Application_Form_Model_Abstract', 'validateModelId');
-        $method->setAccessible(true);
-
         $this->form->setVerifyModelIdIsNumeric(false);
         $this->assertNull($method->invoke($this->form, 'enrichment'));
     }
@@ -200,8 +213,6 @@ class Application_Form_Model_AbstractTest extends ControllerTestCase
     public function testValidateModelIdNotValidNonNumeric()
     {
         $method = new ReflectionMethod('Application_Form_Model_Abstract', 'validateModelId');
-        $method->setAccessible(true);
-
         $this->expectException(ApplicationException::class);
         $this->expectExceptionMessage('Model-ID must be numeric.');
         $method->invoke($this->form, 'enrichment');
@@ -210,8 +221,6 @@ class Application_Form_Model_AbstractTest extends ControllerTestCase
     public function testValidateModelIdForNull()
     {
         $method = new ReflectionMethod('Application_Form_Model_Abstract', 'validateModelId');
-        $method->setAccessible(true);
-
         $this->assertNull($method->invoke($this->form, null));
 
         $this->form->setVerifyModelIdIsNumeric(false);

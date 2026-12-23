@@ -32,6 +32,7 @@
 use Opus\Common\Repository;
 use Opus\Common\Title;
 use Opus\Search\Util\Query;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @covers \Export_Model_XmlExport
@@ -283,10 +284,7 @@ class Export_Model_XmlExportTest extends ControllerTestCase
         $this->assertFalse($plugin->isDownloadEnabled());
     }
 
-    /**
-     * @return array
-     */
-    public function setDownloadEnabledInvalidArgumentProvider()
+    public static function setDownloadEnabledInvalidArgumentProvider(): array
     {
         return [
             ['on'],
@@ -296,9 +294,9 @@ class Export_Model_XmlExportTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider setDownloadEnabledInvalidArgumentProvider
      * @param mixed $argument
      */
+    #[DataProvider('setDownloadEnabledInvalidArgumentProvider')]
     public function testSetDownloadEnabledInvalidArgument($argument)
     {
         $this->expectException(InvalidArgumentException::class);

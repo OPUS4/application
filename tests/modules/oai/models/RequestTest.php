@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class Oai_Model_RequestTest extends ControllerTestCase
 {
     /** @var Oai_Model_Request */
@@ -41,10 +43,7 @@ class Oai_Model_RequestTest extends ControllerTestCase
         $this->requestObj = new Oai_Model_Request();
     }
 
-    /**
-     * @return array[][]
-     */
-    public function dataFromUntilRange()
+    public static function dataFromUntilRange(): array
     {
         return [
             ['2020-10-01', '2021-10-01', true],
@@ -63,8 +62,8 @@ class Oai_Model_RequestTest extends ControllerTestCase
      * @param string $from
      * @param string $until
      * @param bool   $result
-     * @dataProvider dataFromUntilRange
      */
+    #[DataProvider('dataFromUntilRange')]
     public function testValidateFromUntilRange($from, $until, $result)
     {
         $request = new Oai_Model_Request();
@@ -72,10 +71,7 @@ class Oai_Model_RequestTest extends ControllerTestCase
         $this->assertEquals($result, $request->validateFromUntilRange($from, $until));
     }
 
-    /**
-     * @return array[][]
-     */
-    public function dataCheckDate()
+    public static function dataCheckDate(): array
     {
         return [
             ['2022-12-31', true],
@@ -92,8 +88,8 @@ class Oai_Model_RequestTest extends ControllerTestCase
     /**
      * @param string $datestr
      * @param bool   $result
-     * @dataProvider dataCheckDate
      */
+    #[DataProvider('dataCheckDate')]
     public function testCheckDate($datestr, $result)
     {
         $request = new Oai_Model_Request();

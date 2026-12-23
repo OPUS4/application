@@ -35,6 +35,7 @@ use Opus\Common\EnrichmentKey;
 use Opus\Common\EnrichmentKeyInterface;
 use Opus\Common\Model\FieldTypes;
 use Opus\Common\Model\NotFoundException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Basic unit tests for Admin_EnrichmentkeyController class.
@@ -315,9 +316,9 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
     }
 
     /**
-     * @dataProvider enrichmentKeyNamesProvider
      * @param string $enrichmentKeyName
      */
+    #[dataProvider('enrichmentKeyNamesProvider')]
     public function testEditActionShowFormForUnprotectedEnrichmentKey($enrichmentKeyName)
     {
         $this->dispatch($this->getControllerPath() . '/edit/id/' . $enrichmentKeyName);
@@ -563,9 +564,9 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
     }
 
     /**
-     * @dataProvider enrichmentKeyNamesProvider
      * @param string $enrichmentKeyName
      */
+    #[DataProvider('enrichmentKeyNamesProvider')]
     public function testDeleteActionShowFormForUnprotectedEnrichmentKey($enrichmentKeyName)
     {
         $this->useEnglish();
@@ -663,7 +664,7 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
         $enrichmentKey->setType('TextType');
         $enrichmentKey->store();
 
-        $this->assertContains($enrichmentKeyName, EnrichmentKey::getAll(true));
+        $this->assertContains($enrichmentKeyName, EnrichmentKey::getKeys());
 
         // assign test document to enrichment key
         $doc = $this->createTestDocument();
@@ -1260,10 +1261,7 @@ class Admin_EnrichmentkeyControllerTest extends CrudControllerTestCase
         $enrichmentKey->delete();
     }
 
-    /**
-     * @return array[]
-     */
-    public function enrichmentKeyNamesProvider()
+    public static function enrichmentKeyNamesProvider(): array
     {
         return [
             ['BibtexRecord'], // unreferenced enrichment key

@@ -30,16 +30,14 @@
  */
 
 use Opus\App\Common\Modules;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class Application_View_Helper_AdminCssClassTest extends ControllerTestCase
 {
     /** @var string */
     protected $additionalResources = 'view';
 
-    /**
-     * @return array
-     */
-    public function modulesProvider()
+    public static function modulesProvider(): array
     {
         $modules = Modules::getInstance()->getModules();
 
@@ -57,10 +55,10 @@ class Application_View_Helper_AdminCssClassTest extends ControllerTestCase
     }
 
     /**
-     * @dataProvider modulesProvider
      * @param string $module
      * @param string $expected
      */
+    #[DataProvider('modulesProvider')]
     public function testAdminCssClass($module, $expected)
     {
         $helper = new Application_View_Helper_AdminCssClass();

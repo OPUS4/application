@@ -338,9 +338,9 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $this->dispatch('/frontdoor/index/index/docId/1');
 
         $responseBody = $this->getResponse()->getBody();
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap.pdf"/', $responseBody);
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_%27.pdf"/', $responseBody);
-        $this->assertNotRegExp('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_\'.pdf"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap.pdf"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_%27.pdf"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/<a class="application_pdf" href="[^"]+\/1\/asis-hap_\'.pdf"/', $responseBody);
     }
 
     /**
@@ -362,8 +362,8 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $this->dispatch('/frontdoor/index/index/docId/147');
 
         $responseBody = $this->getResponse()->getBody();
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/\d+\/special-chars-%25-%22-%23-%26.pdf">/', $responseBody);
-        $this->assertRegExp('/<a class="application_pdf" href="[^"]+\/\d+\/%27many%27\+\+-\+\+spaces\+\+and\+\+quotes.pdf">/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/\d+\/special-chars-%25-%22-%23-%26.pdf">/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a class="application_pdf" href="[^"]+\/\d+\/%27many%27\+\+-\+\+spaces\+\+and\+\+quotes.pdf">/', $responseBody);
     }
 
     /**
@@ -409,8 +409,8 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
             $seriesNumbers[] = $series->getNumber();
         }
 
-        $this->assertContains('3', $seriesIds);
-        $this->assertContains('4', $seriesIds);
+        $this->assertContains(3, $seriesIds);
+        $this->assertContains(4, $seriesIds);
         $this->assertContains('id-3-is-invisible', $seriesNumbers);
         $this->assertContains('id-4-is-visible', $seriesNumbers);
 
@@ -420,11 +420,11 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
 
         // series 3 is NOT visible
         $this->assertStringNotContainsString('id-3-is-invisible', $responseBody);
-        $this->assertNotRegExp('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/3"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/3"/', $responseBody);
 
         // series 4 is visible
         $this->assertStringContainsString('id-4-is-visible', $responseBody);
-        $this->assertRegExp('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/4"/', $responseBody);
+        $this->assertMatchesRegularExpression('/href="\/solrsearch\/index\/search\/searchtype\/series\/id\/4"/', $responseBody);
     }
 
     /**
@@ -447,10 +447,10 @@ class Frontdoor_IndexControllerTest extends ControllerTestCase
         $this->dispatch('/frontdoor/index/index/docId/150');
 
         $responseBody = $this->getResponse()->getBody();
-        $this->assertRegExp('/<a href="[^"]+\/author\/J%5C%22ohn\+Doe"/', $responseBody);
-        $this->assertRegExp('/<a href="[^"]+\/author\/J%5C%22ane\+D%5C%22oe"/', $responseBody);
-        $this->assertNotRegExp('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ohn Doe\&quot;"/', $responseBody);
-        $this->assertNotRegExp('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ane D\\\&quot;oe\&quot;"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a href="[^"]+\/author\/J%5C%22ohn\+Doe"/', $responseBody);
+        $this->assertMatchesRegularExpression('/<a href="[^"]+\/author\/J%5C%22ane\+D%5C%22oe"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ohn Doe\&quot;"/', $responseBody);
+        $this->assertDoesNotMatchRegularExpression('/<a href="[^"]+\/author\/\&quot;J\\\&quot;ane D\\\&quot;oe\&quot;"/', $responseBody);
     }
 
     /**
