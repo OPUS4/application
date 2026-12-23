@@ -10,7 +10,7 @@ mostly.
 ## OPUS 4
 
 The current version of OPUS 4 is __4.11__. It is available on the [master][MASTER] branch and compatible with 
-PHP 8.1 to 8.2. PHP 8.3 and beyond are not supported yet. 
+PHP 8.1 to 8.5. 
 
 [Documentation][DOC]
 : Information on setting up a repository, for users and administrators.

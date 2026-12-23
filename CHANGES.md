@@ -1,5 +1,10 @@
 # OPUS 4 Change Log
 
+## Release 4.11 - 2026-12-23
+
+OPUS 4.10.2 Project on GitHub
+https://github.com/orgs/OPUS4/projects/100
+
 ## Release 4.10.2 - 2026-07-28
 
 OPUS 4.10.2 Project on GitHub

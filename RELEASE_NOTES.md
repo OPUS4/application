@@ -1,17 +1,26 @@
 # OPUS 4 Release Notes
 
-## Release 4.11 - 2026-12-15
+## Release 4.11 - 2026-12-23
 
-OPUS 4.11 ist kompatibel mit PHP 8.1 bis 8.5. 
+OPUS 4.11 stellt vor allem die Kompatibilität mit PHP 8.1 bis 8.5 her. Trotz 
+umfangreicher Tests kann es weitere Probleme geben, die erst mit den Daten in 
+produktiven Instanzen auftauchen. Bitte Probleme über GitHub oder die Mailing-
+Liste an die OPUS 4 Entwicklung melden.
 
-### MySQL
+Es wurden eine Reihe von Fehlern behoben und kleinere Ergänzungen vorgenommen. 
 
-TODO Hinweise zu `caching_sha2_password`
+### Skripte
 
-### CSV Import
+Das Skript `opus-console.php` wurde entfernt. Stattdessen wurden 
+Console-Kommandos in das `bin/opus4`-Tool integriert.
 
+Das `CSVImporter.php` Skript wurde ebenfalls entfernt und durch das `import:csv` 
+Kommando zu ersetzt.
 
-### jQuery
+### Deckblattgenerierung
+
+Der Support von **libmergepdf** für das Zusammenfügen von PDFs wurde entfernt.
+In der Defaultkonfiguration wird **PDFUnite** verwendet.
 
 --
 
