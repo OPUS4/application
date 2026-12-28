@@ -29,6 +29,8 @@
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
+ini_set('pcre.jit', '0');
+
 // Saving start time for profiling.
 $GLOBALS['start_mtime'] = microtime(true);
 
