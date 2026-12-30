@@ -57,7 +57,9 @@ class Application_Job_UpdateDocumentCacheJob extends AbstractTask
 
         $docIds = $finder->setNotInXmlCache()->getIds();
 
-        $output->writeln('Processing ' . count($docIds) . ' documents' . PHP_EOL);
+        if (count($docIds) > 0) {
+            $output->writeln('Processing ' . count($docIds) . ' documents' . PHP_EOL);
+        }
 
         foreach ($docIds as $docId) {
             $document = Document::get($docId);
