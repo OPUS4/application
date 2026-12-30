@@ -145,6 +145,48 @@ class Oai_Model_ResumptiontokensTest extends ControllerTestCase
         $this->assertFalse($this->tokenWorker->validateResumptionToken($resId));
     }
 
+    public function testStoredTokenIsRestoredWithAllProperties()
+    {
+        $token = new Oai_Model_Resumptiontoken();
+        $token->setStartPosition(11);
+        $token->setTotalIds(25);
+        $token->setDocumentIds([146, 147, 148]);
+        $token->setMetadataPrefix('oai_dc');
+        $token->setSet('doc-type:article');
+
+        $this->tokenWorker->storeResumptionToken($token);
+
+        $loadedToken = $this->tokenWorker->getResumptionToken($token->getResumptionId());
+
+        $this->assertInstanceOf(Oai_Model_Resumptiontoken::class, $loadedToken);
+        $this->assertSame(11, $loadedToken->getStartPosition());
+        $this->assertSame(25, $loadedToken->getTotalIds());
+        $this->assertSame([146, 147, 148], $loadedToken->getDocumentIds());
+        $this->assertSame('oai_dc', $loadedToken->getMetadataPrefix());
+        $this->assertSame('doc-type:article', $loadedToken->getSet());
+    }
+
+    public function testGetResumptionTokenDoesNotInstantiateOtherClasses()
+    {
+        $token = new Oai_Model_Resumptiontoken();
+        $token->setDocumentIds([new ArrayObject()]);
+
+        $this->tokenWorker->storeResumptionToken($token);
+
+        $loadedToken = $this->tokenWorker->getResumptionToken($token->getResumptionId());
+
+        $this->assertInstanceOf(Oai_Model_Resumptiontoken::class, $loadedToken);
+        $this->assertInstanceOf(__PHP_Incomplete_Class::class, $loadedToken->getDocumentIds()[0]);
+    }
+
+    public function testGetResumptionTokenReturnsNullForObjectOfOtherClass()
+    {
+        $resId = '180000000000000';
+        $this->createTestFile('rs_' . $resId . '.txt', serialize(new ArrayObject()), $this->resumptionPath);
+
+        $this->assertNull($this->tokenWorker->getResumptionToken($resId));
+    }
+
     /**
      * @param string $fileName
      */

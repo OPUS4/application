@@ -69,7 +69,7 @@ class Oai_Model_Resumptiontokens
 
         do {
             $uniqueName = sprintf('%s%05d', $uniqueId, $fc++);
-            $file = $this->resumptionPath . DIRECTORY_SEPARATOR . $this->filePrefix . $uniqueName .$fileExtension;
+            $file       = $this->resumptionPath . DIRECTORY_SEPARATOR . $this->filePrefix . $uniqueName . $fileExtension;
         } while (true === is_readable($file));
 
         $this->resumptionId = $uniqueName;
@@ -134,7 +134,7 @@ class Oai_Model_Resumptiontokens
             $fileContents = file_get_contents($fileName);
             // if data is not unserializable, an E_NOTICE will be triggered and false returned
             // avoid this E_NOTICE
-            $token = @unserialize($fileContents);
+            $token = @unserialize($fileContents, ['allowed_classes' => [Oai_Model_Resumptiontoken::class]]);
             if (false === $token instanceof Oai_Model_Resumptiontoken) {
                 $token = null;
             }
