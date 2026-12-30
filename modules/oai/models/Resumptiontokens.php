@@ -69,7 +69,7 @@ class Oai_Model_Resumptiontokens
 
         do {
             $uniqueName = sprintf('%s%05d', $uniqueId, $fc++);
-            $file       = $this->resumptionPath . DIRECTORY_SEPARATOR . $this->filePrefix . $uniqueName . $fileExtension;
+            $file = $this->resumptionPath . DIRECTORY_SEPARATOR . $this->filePrefix . $uniqueName .$fileExtension;
         } while (true === is_readable($file));
 
         $this->resumptionId = $uniqueName;
@@ -118,6 +118,11 @@ class Oai_Model_Resumptiontokens
      */
     public function getResumptionToken($resId)
     {
+        // validation of resumption id format: it was generated as a Unix timestamp (with at least 9 digits)
+        // followed by a counter padded to at least 5 digits, so the total length of $resId must be at least 14 digits
+        if (! is_string($resId) || strlen($resId) < 14 || ! ctype_digit($resId)) {
+            return null;
+        }
         $token = null;
 
         $fileName = $this->resumptionPath . DIRECTORY_SEPARATOR . $this->filePrefix . $resId;
@@ -127,7 +132,7 @@ class Oai_Model_Resumptiontokens
 
         if (true === is_readable($fileName)) {
             $fileContents = file_get_contents($fileName);
-            // if data is not unserializueabke an E_NOTICE will be triggerd and false returned
+            // if data is not unserializable, an E_NOTICE will be triggered and false returned
             // avoid this E_NOTICE
             $token = @unserialize($fileContents);
             if (false === $token instanceof Oai_Model_Resumptiontoken) {
